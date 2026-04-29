@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing Module</title>
+  <style>
+    * {
+      max-width: 1000px;
+      margin-left: 100px;
+    }
+  </style>
+</head>
+<body>
+  <h2>
+    Task 1 writing module - IELTS mock test
+  </h2>
+
+  <h3>
+    You should spend about 20 minutes on this task.
+
+The graph below shows the percentage of money spent on advertising in five types of media in France from 2010 and projected spending to 2040. 
+
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+
+You should write at least <b>150</b> words.
+  </h3>
+
+  <hr>
+
+ 
+    
+<h2 class="sr-only">Line chart showing percentage of money spent on advertising in five types of media in France from 2010 to 2040</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; font-size: 12px; color: var(--color-text-secondary); padding: 0.5rem 0 0;">
+  <span style="display: flex; align-items: center; gap: 6px;">
+    <svg width="28" height="12"><line x1="0" y1="6" x2="28" y2="6" stroke="#4CAF50" stroke-width="2.5" stroke-dasharray="6,3"/><circle cx="14" cy="6" r="3" fill="#4CAF50"/></svg>
+    Television
+  </span>
+  <span style="display: flex; align-items: center; gap: 6px;">
+    <svg width="28" height="12"><line x1="0" y1="6" x2="28" y2="6" stroke="#FF6B35" stroke-width="2" stroke-dasharray="3,3"/><circle cx="14" cy="6" r="3" fill="#FF6B35"/></svg>
+    Newspapers
+  </span>
+  <span style="display: flex; align-items: center; gap: 6px;">
+    <svg width="28" height="12"><line x1="0" y1="6" x2="28" y2="6" stroke="#888780" stroke-width="2"/><circle cx="14" cy="6" r="3" fill="#888780"/></svg>
+    Magazines
+  </span>
+  <span style="display: flex; align-items: center; gap: 6px;">
+    <svg width="28" height="12"><line x1="0" y1="6" x2="28" y2="6" stroke="#EF9F27" stroke-width="2" stroke-dasharray="8,3,2,3"/><circle cx="14" cy="6" r="3" fill="#EF9F27"/></svg>
+    Radio
+  </span>
+  <span style="display: flex; align-items: center; gap: 6px;">
+    <svg width="28" height="12"><line x1="0" y1="6" x2="28" y2="6" stroke="#378ADD" stroke-width="2.5"/><circle cx="14" cy="6" r="3" fill="#378ADD"/></svg>
+    Internet
+  </span>
+</div>
+
+<div style="position: relative; width: 100%; height: 340px;">
+  <canvas id="adChart" role="img" aria-label="Line chart of advertising spend percentages in France 2010-2040 across five media types">Television peaked at 45% in 2020 then declined. Newspapers fell from 34% to 10%. Internet rose from 3% to 47%. Magazines and radio both declined to near 2-4%.</canvas>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('adChart'), {
+  type: 'line',
+  data: {
+    labels: ['2010', '2020', '2030', '2040'],
+    datasets: [
+      {
+        label: 'Television',
+        data: [36, 45, 40, 37],
+        borderColor: '#4CAF50',
+        backgroundColor: 'transparent',
+        borderWidth: 2.5,
+        borderDash: [6, 3],
+        pointBackgroundColor: '#4CAF50',
+        pointRadius: 5,
+        tension: 0.3
+      },
+      {
+        label: 'Newspapers',
+        data: [34, 25, 15, 10],
+        borderColor: '#FF6B35',
+        backgroundColor: 'transparent',
+        borderWidth: 2,
+        borderDash: [3, 3],
+        pointBackgroundColor: '#FF6B35',
+        pointRadius: 5,
+        tension: 0.3
+      },
+      {
+        label: 'Magazines',
+        data: [15, 9, 5, 2],
+        borderColor: '#888780',
+        backgroundColor: 'transparent',
+        borderWidth: 2,
+        borderDash: [],
+        pointBackgroundColor: '#888780',
+        pointRadius: 5,
+        tension: 0.3
+      },
+      {
+        label: 'Radio',
+        data: [10, 6, 5, 4],
+        borderColor: '#EF9F27',
+        backgroundColor: 'transparent',
+        borderWidth: 2,
+        borderDash: [8, 3, 2, 3],
+        pointBackgroundColor: '#EF9F27',
+        pointRadius: 5,
+        tension: 0.3
+      },
+      {
+        label: 'Internet',
+        data: [3, 15, 35, 47],
+        borderColor: '#378ADD',
+        backgroundColor: 'transparent',
+        borderWidth: 2.5,
+        borderDash: [],
+        pointBackgroundColor: '#378ADD',
+        pointRadius: 5,
+        tension: 0.3
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%'
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(128,128,128,0.15)' },
+        ticks: { color: '#888780', font: { size: 12 } }
+      },
+      y: {
+        min: 0,
+        max: 50,
+        grid: { color: 'rgba(128,128,128,0.15)' },
+        ticks: {
+          color: '#888780',
+          font: { size: 12 },
+          callback: v => v + '%',
+          stepSize: 10
+        }
+      }
+    }
+  }
+});
+</script>
+
+ 
+
+  <h3>Answer:</h3>
+
+  <p>
+The graph given implies the money spent to advertise in different media avenues, in France, from the year 2010 and projected spendings by the year 2040. These five types of media are namely; television, newspapers, magazines, radio and the internet. These types of media are highlighted on the graph through different variations of lines.
+  </p>
+  <p>
+    In the year 2010, the most amount of money spent on advertising was on television , that sits around 35%. Following that, the second most used media channel for advertising were newspapers that also consituted a total spending of money to be around 35%. However, the expenditures on other forms of media outlets that include magazines, radio and the internet were relatively lower with 15% of the money was spent into magazines, 10% into radio and around 3% in the internet.
+  </p>
+  <p>
+    In year 2020, a shift emerged. The money spent advertising on television was raised to the medium's all-time-high that was 45%. The money spent on newspapers dropped to 25% for the purposes of advertising. Moreover, the spendings on the internet for advertising reached 15%, whilst magazines and radio advertisment spendings dropped to 9% and 6%, respectively.
+  </p>
+  <p>
+    The money spendings related to advertising on television is projected to be declining to about 40% by 2030, whereas the money spent on advertising on the internet is assumed to be reaching 35%. The percentage of money spent on advertising in magazines is expected to drop to 5% and same is true for the radio as well. However, 15% of money is expected to be spent on advertising on newspapers.
+  </p>
+  <p>
+    Finally, by year 2040, the internet will dominate the advertisment landscape by reaching 47.5% of the total money spent on advertising. The money spent on television will drop to around 37%. Compared to that, the money spent on newspapers will continue to decrease in percentage to 10%. The percentage of spendings for advertising on the radio and magazines are expected to be around 4.5% and 3%, respectively.
+  </p>
+
+
+<hr>
+
+<h2>
+  Task 2 writing module - IELTS mock test
+</h2>
+
+<h3>
+  You should spend about 40 minutes on this task.
+
+Some people think all lawbreakers should be sent to prison, while others think there are better alternatives for those whose crimes are minor, such as making them do work for the local community. Discuss both these views and give your own opinion.
+
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+
+You should write at least <b>250</b> words.
+</h3>
+<hr>
+<h3>
+  Answer:
+</h3>
+<p>
+While some people think that the criminals and transgressors should be pledged guilty before the jury and the judge in court and face the charges of their misconduct, there exist a group of people who state that there can exist and, in fact, there are better alternatives for those who have committed crimes that are to be considered as minor.
+</p>
+<p>
+  The guilty, in the views of those who advocate for alternative punishments, who hasn't committed a serious crime or hasn't breached a serious lawful contract shouldn't be sent to prison and instead should be sentenced to other forms of judgements by regulatory and law enforcement authorities. The guilty shall be subjected to perform tasks under authorities' observations and it is meant to make them reflect and account for their actions in more forgiving ways, such that they will not indulge in futher criminal activities upon completion of their sentence. Examples of the these alternative punishments could be doing of excessive chores, cleaning of neighbourhoods, cleaning of sewage tracts, house arrest etc.
+</p>
+
+<p>
+  However, others argue that law should be enforced equally on all individuals. The guilty should be held before the jury and the judge and sent to the prison to account for their deeds, as in their view, it is better for them to understand and realize the gravity of what they might have done. In addition, prison or prison camps foster an environment where the guilty is forced to face responsibilities. Prisons present the guilty to a unforgiving and challenging ecosystem where all there is left for the charged is to gain understanding of the rule of law and know their limits within a certain jurisdiction to better navigate the environment in the future upon their release.
+</p>
+<p>
+  I believe that everyone deserves to be treated well. However, those who have been proven and charged guilty shall face the consequences of their actions. It is plausible to appoint labor punishments such as cleaning or house arrests for those who breach the law, but a better way to address and make sure the criminal will not indulge in crimes again is to send them to prison.
+</p>
+
+</body>
+</html>
